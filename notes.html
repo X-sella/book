@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #1e88e5;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+        .note-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+        .note-card h3 {
+            margin-top: 0;
+        }
+        .empty {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            font-style: italic;
+        }
+        nav {
+            text-align: center;
+            margin-top: 20px;
+        }
+        button {
+            background: #1e88e5;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1565c0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📒 My Saved Notes</h1>
+</header>
+
+<main id="notesContainer">
+    <div class="empty">No notes saved yet.</div>
+</main>
+
+<nav>
+    <a href="index.html"><button>🏠 Back to Home</button></a>
+</nav>
+
+<script>
+    const container = document.getElementById('notesContainer');
+    const notes = localStorage.getItem('notes') ? JSON.parse(localStorage.getItem('notes')) : {};
+
+    if (Object.keys(notes).length > 0) {
+        container.innerHTML = "";
+        for (const chapter in notes) {
+            const card = document.createElement('div');
+            card.classList.add('note-card');
+            card.innerHTML = `<h3>${chapter}</h3><p>${notes[chapter] || "<em>No notes written.</em>"}</p>`;
+            container.appendChild(card);
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1 - Introduction to HTML</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #1e88e5;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .chapter-content {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        .code-board {
+            background: #e6e6e6;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+            margin-bottom: 10px;
+        }
+        button {
+            background: #1e88e5;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            margin: 4px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:disabled {
+            background: #b0bec5;
+            cursor: not-allowed;
+        }
+        iframe {
+            width: 100%;
+            height: 200px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .fun-fact {
+            background: #fff8e1;
+            border-left: 5px solid #ffb300;
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        .notes-area {
+            background: #ffffff;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            border-radius: 5px;
+            padding: 8px;
+            font-family: Arial, sans-serif;
+        }
+        #saveStatus {
+            font-size: 0.9em;
+            color: green;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Chapter 1: Introduction to HTML</h1>
+</header>
+
+<main>
+    <section class="chapter-content">
+        <p>HTML (HyperText Markup Language) is the standard language used to create web pages. It structures content using tags such as headings, paragraphs, links, and images.</p>
+
+        <h3>Example:</h3>
+        <div class="code-board" id="code-board">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First HTML Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;This is my first HTML page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+        </div>
+        <button id="runBtn">Run Code</button>
+        <iframe id="preview"></iframe>
+
+        <div class="fun-fact">
+            💡 Fun Fact: The very first web page, created by Tim Berners-Lee in 1991, was about the World Wide Web project itself.
+        </div>
+
+        <div class="notes-area">
+            <h3>Your Notes for this Chapter</h3>
+            <textarea id="chapterNotes" placeholder="Write your notes here..."></textarea>
+            <button onclick="saveNote()">Save Notes</button>
+            <div id="saveStatus"></div>
+        </div>
+    </section>
+
+    <nav>
+        <button disabled>⬅ Back</button>
+        <a href="2.html"><button>Next ➡</button></a>
+        <a href="notes.html"><button>📒 View All Notes</button></a>
+    </nav>
+</main>
+
+<script>
+document.getElementById('runBtn').addEventListener('click', () => {
+    const code = document.getElementById('code-board').innerText;
+    document.getElementById('preview').srcdoc = code;
+});
+
+function saveNote() {
+    const notes = localStorage.getItem('notes') ? JSON.parse(localStorage.getItem('notes')) : {};
+    notes['Chapter 1'] = document.getElementById('chapterNotes').value;
+    localStorage.setItem('notes', JSON.stringify(notes));
+    document.getElementById('saveStatus').textContent = "Notes saved!";
+    setTimeout(() => {
+        document.getElementById('saveStatus').textContent = "";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
